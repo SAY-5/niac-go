@@ -41,6 +41,22 @@ import type {
 const API_BASE = import.meta.env.VITE_API_BASE ?? '';
 const API_TOKEN = import.meta.env.VITE_API_TOKEN ?? '';
 
+// FIX #338: Runtime validation for API configuration
+if (import.meta.env.DEV && !API_BASE) {
+  console.warn(
+    '[NIAC] VITE_API_BASE is not configured. API requests will use relative paths.\n' +
+      'Set VITE_API_BASE in your .env file (e.g., VITE_API_BASE=http://localhost:8080)',
+  );
+}
+
+/**
+ * Check if the API is properly configured.
+ * Use this to show user-friendly error messages in the UI.
+ */
+export function isApiConfigured(): boolean {
+  return API_BASE !== '';
+}
+
 // FIX #262, #331: CSRF token management with TTL tracking
 let csrfToken = '';
 let csrfTokenFetchedAt = 0;

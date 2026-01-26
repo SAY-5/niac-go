@@ -1,5 +1,6 @@
 import { Trash2 } from 'lucide-react';
 import type { FC } from 'react';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { Button } from '../../ui/Button';
 
 export interface DeviceDeleteModalProps {
@@ -11,6 +12,7 @@ export interface DeviceDeleteModalProps {
 
 /**
  * Confirmation modal for deleting a device
+ * FIX #354: Added focus trap and Escape key handler for accessibility
  */
 export const DeviceDeleteModal: FC<DeviceDeleteModalProps> = ({
   deviceHostname,
@@ -18,6 +20,12 @@ export const DeviceDeleteModal: FC<DeviceDeleteModalProps> = ({
   onCancel,
   onConfirm,
 }) => {
+  // FIX #354: Focus trap with Escape handler
+  const modalRef = useFocusTrap<HTMLDivElement>({
+    isActive: true,
+    onEscape: onCancel,
+  });
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <button
@@ -27,14 +35,18 @@ export const DeviceDeleteModal: FC<DeviceDeleteModalProps> = ({
         aria-label="Close delete confirmation"
       />
       <div
+        ref={modalRef}
         className="mx-4 w-full max-w-md rounded-2xl border border-white/10 bg-gray-900/95 shadow-2xl"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="delete-modal-title"
       >
         <div className="p-6 space-y-4">
           <div className="flex items-center gap-3 text-red-400">
-            <Trash2 className="h-6 w-6" />
-            <h2 className="text-lg font-semibold">Delete Device</h2>
+            <Trash2 className="h-6 w-6" aria-hidden="true" />
+            <h2 id="delete-modal-title" className="text-lg font-semibold">
+              Delete Device
+            </h2>
           </div>
           <p className="text-gray-300">
             Are you sure you want to delete <strong>{deviceHostname}</strong>? This action cannot be

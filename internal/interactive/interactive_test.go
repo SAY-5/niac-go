@@ -478,8 +478,8 @@ func TestModel_RenderMenu(t *testing.T) {
 		t.Error("Menu should contain FCS Errors option")
 	}
 
-	// Verify selection indicator
-	if !strings.Contains(menu, "→") {
+	// Verify selection indicator (uses "->" not unicode arrow)
+	if !strings.Contains(menu, "->") {
 		t.Error("Menu should show selection indicator")
 	}
 }

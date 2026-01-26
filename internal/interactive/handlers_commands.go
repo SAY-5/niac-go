@@ -121,6 +121,8 @@ func (m *model) exportStatsJSON(filename string) error {
 // exportStatsCSV exports statistics to CSV format.
 func (m *model) exportStatsCSV(filename string) error {
 	// Create file with restricted permissions (owner-only)
+	// #nosec G304 -- filename is user-specified export path from CLI interface;
+	// this is intentional for exporting stats to user-chosen location.
 	file, err := os.OpenFile(
 		filename,
 		os.O_WRONLY|os.O_CREATE|os.O_TRUNC,
@@ -185,6 +187,8 @@ func (m *model) openEditor() tea.Cmd {
 		editor = "vi" // Default fallback
 	}
 
+	// #nosec G204 -- editor comes from user's $EDITOR/$VISUAL environment variable,
+	// which is standard UNIX behavior for CLI applications opening text editors.
 	c := exec.CommandContext(
 		context.Background(),
 		editor,

@@ -122,11 +122,16 @@ export const ErrorInjectionPanel: FC = () => {
                 className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">Select device...</option>
-                {devices?.map((dev) => (
-                  <option key={dev.name} value={dev.ips?.[0]}>
-                    {dev.name} ({dev.ips?.[0]})
-                  </option>
-                ))}
+                {/* FIX #334: Only show devices with valid IP addresses */}
+                {devices
+                  ?.filter((dev): dev is typeof dev & { ips: [string, ...string[]] } =>
+                    Boolean(dev.ips && dev.ips.length > 0 && dev.ips[0]),
+                  )
+                  .map((dev) => (
+                    <option key={dev.name} value={dev.ips[0]}>
+                      {dev.name} ({dev.ips[0]})
+                    </option>
+                  ))}
               </select>
             </div>
 
